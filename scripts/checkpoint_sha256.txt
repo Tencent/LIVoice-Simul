@@ -1,0 +1,17 @@
+# LIVoice-Simul-4B 权重目录的 SHA-256 清单，由 model/speech_decoder.py::verify_pinned_files 使用：
+# 加载声码器之前，比对其中 speech_decoder/ 下的条目，不一致即报错。
+# 权重由用户自行从 Hugging Face 下载，仓库不提供下载或校验脚本。
+#
+# 格式（每行一条，路径相对权重目录，不支持绝对路径或 ..）：
+#   <sha256 小写十六进制>  <相对路径>
+#
+# 权重在 Hugging Face Hub 发布后，按发布版本填写，至少覆盖会被当作代码/被反序列化的文件：
+#   speech_decoder/cosyvoice3.yaml
+#   speech_decoder/flow.pt
+#   speech_decoder/hift.pt
+#   speech_decoder/manifest.json
+# 以及 config.json / model.safetensors.index.json / voxtral_processor_config.json。
+# 计算方法（在权重目录内执行）：
+#   shasum -a 256 speech_decoder/cosyvoice3.yaml speech_decoder/flow.pt ...
+#
+# 清单为空时，加载侧不做摘要比对。

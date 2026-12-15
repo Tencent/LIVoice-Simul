@@ -1,0 +1,56 @@
+# ---- 模型权重 / 推理产物（体积大，不随仓库分发） ----
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+*.ckpt
+
+# 演示素材：assets/videos/ 随仓库分发（1080p，单个 < 50 MiB）。
+# 新增演示视频请先压到这个量级，GitHub 单文件硬上限为 100 MiB。
+# 如需重新生成，见 README「Demo」一节的编码参数。
+
+# 推理输出
+out/
+outputs/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# ---- 本地配置与凭据（绝不提交） ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---- 组件/漏洞扫描平台导出的报告（本地留存，不提交） ----
+LIVoice-Simul-*.xlsx

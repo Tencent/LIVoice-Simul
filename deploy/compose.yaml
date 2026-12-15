@@ -1,0 +1,27 @@
+services:
+  livoice:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:${LIVOICE_PORT:-8000}:8000"
+    volumes:
+      - type: bind
+        source: ${LIVOICE_MODEL_DIR:-../checkpoints/streaming_si_4b/merged}
+        target: /models/livoice
+        read_only: true
+        bind:
+          create_host_path: false
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10m

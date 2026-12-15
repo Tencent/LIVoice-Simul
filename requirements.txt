@@ -1,0 +1,47 @@
+# Python 3.11
+# 先按本机 CUDA 版本单独安装 torch 全家（参考 https://pytorch.org），例如：
+#   pip install torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+# x-transformers 的传递依赖要求 torch>=2.9；部署镜像固定 CUDA 12.8 的 2.9.1 配对，
+# 并在安装本文件时保持这两个版本，避免解析到其他 CUDA 主版本。
+# transformers 5.x：model/voxtral_compat.py 与 model/qwen3_5_compat.py 两份实现同时兼容 4.57 与 5.x
+#（5.x 下已与官方 qwen3_5 / voxtral_realtime 模块做过小模型数值对拍）。公开的安全公告显示，影响
+# 4.57.3 的漏洞要到 5.x 才修复（具体修复版本以平台的漏洞详情为准）。升级到更新的 5.x 前请重跑对拍。
+# 注意：训练侧 ms-swift 若仍要求 transformers 4.57，需要单独升级训练框架。
+transformers==5.26.0
+# numpy：2.x 系列。2.4.6 是支持 Python 3.11 的最新版本（2.5 起要求 3.12）。
+numpy==2.4.6
+soundfile==0.14.0
+# librosa：保持 0.11.0。1.x 系列全部要求 Python 3.12，与仓库声明的 3.11 不兼容。
+librosa==0.11.0
+onnxruntime==1.32.0
+# 以下每个包都固定版本：组件扫描平台按「包名==版本」匹配已知漏洞，不写版本的包无法判定。
+huggingface_hub==2.5.0
+# CosyVoice3 flow/HiFT streaming decoder（class 定义 vendor 在 model/third_party，见其 NOTICE.md；
+# 这里装的是它们 import 用到的第三方 pip 包，不需要装 CosyVoice/Matcha-TTS 本身）
+HyperPyYAML==1.2.3
+x-transformers==2.33.1
+conformer==0.3.2
+diffusers==0.43.0   # 0.42.1 起修复了官方公告中的 4 个 trust_remote_code 绕过 / 远程代码执行高危漏洞
+# 1.3.2 有两个公开漏洞（hydra.utils.instantiate 被不可信配置利用、日志配置解析任意可调用对象），
+# 分别在 1.3.4 / 1.3.6 修复。本仓库只用它带出的 omegaconf（DictConfig / hyperpyyaml 读配置），
+# 不经过这两条路径；1.3.8 下 load_hyperpyyaml 的结果与 1.3.2 逐项一致。
+hydra-core==1.3.8   # 带出 omegaconf，yaml 里 flow.cfm_params 用的 omegaconf.DictConfig 需要
+einops==0.8.2
+# 实时推理（inference/realtime_server.py）的开口检测用到的流式 VAD；离线推理不需要
+silero-vad==6.3
+# 注意：不需要 lightning / rich / matplotlib / requests / gdown / wget，也不需要 pip 包 flow_matching
+#（仓库自带 matcha/models/components/flow_matching.py）。
+# - matcha/utils/pylogger.py 原本从 lightning 导入 rank_zero_only，已改为等价的本地实现；
+#   rich / matplotlib 只是 lightning 的依赖，一并不再需要。
+# - requests 由 transformers 间接依赖，会自动安装，仓库代码没有直接使用。
+# - gdown / wget：没有任何代码导入。
+# 2026-12-04 实测：模拟未安装以上包的环境，仓库 52 个模块全部导入成功，单元测试 18 项通过。
+# Thinker（Qwen3.5 GatedDeltaNet）默认 CUDA Graph 路径需要 fla 的 triton 加速核：
+# 未装 fla 时 transformers 的纯 torch 回退实现内含 CPU 分配 + H2D 拷贝，不可被 CUDA Graph 捕获
+#（未装时推理自动回退动态缓存 eager，见 infer_streaming.py 的降级逻辑）。
+# 部署镜像使用 torch 2.9.1（triton 3.5.1）与下面固定版本的 fla-core。
+fla-core==0.3.2
+# 4B 变体（streaming_si_4b，Thinker=Qwen3.5-4B）走 model/qwen3_5_compat.py 的实现，核心只依赖
+# transformers 自带的 qwen3_next 模块（torch 版 gated delta rule / 因果卷积），兼容 4.57 与 5.x。
+# fla-core 已如上钉死（CUDA Graph 需要）；追求更快还可加装 causal-conv1d（数值等价）：
+#   pip install causal-conv1d   # 与 fla-core 版本匹配即可，装了会自动切换到对应加速核

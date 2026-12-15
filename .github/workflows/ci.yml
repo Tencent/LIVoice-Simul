@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装测试依赖（仅 CPU）
+        run: |
+          python -m pip install --upgrade pip
+          # HyperPyYAML（带出 pyyaml / ruamel.yaml）是 model/hyperpyyaml_guard 的模块级依赖：
+          # 不装它，tests/test_untrusted_inputs.py 里的 yaml 白名单回归会整体 skip 而不是 fail，
+          # 等于安全测试在 CI 里形同虚设（83 passed -> 35 passed + 51 skipped）。
+          python -m pip install pytest numpy==2.4.6 'HyperPyYAML==1.2.3' -r deploy/requirements-live.txt
+
+      - name: Python 语法检查
+        run: |
+          python -m compileall -q model inference data scripts tests
+
+      - name: 开源合规与单元测试
+        run: python -m pytest tests -q
