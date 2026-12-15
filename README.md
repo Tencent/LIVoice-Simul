@@ -12,8 +12,7 @@
 <p>
   <a href="https://huggingface.co/tencent/LIVoice-Simul-4B"><img src="https://img.shields.io/badge/Hugging%20Face-LIVoice--Simul--4B-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face: LIVoice-Simul-4B" /></a>
   <a href="https://github.com/Tencent/LIVoice-Simul"><img src="https://img.shields.io/badge/GitHub-LIVoice--Simul-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub: LIVoice-Simul" /></a>
-  <img src="https://img.shields.io/badge/Languages-zh_en_ja_ko_10_directions-16A34A?style=flat-square" alt="4 languages, 10 translation directions" />
-  <img src="https://img.shields.io/badge/Streaming-1920_ms-0891B2?style=flat-square" alt="1920 ms default streaming step" />
+  <a href="docs/LIVoice-Simul_Technical_Report.pdf"><img src="https://img.shields.io/badge/Technical_Report-PDF-B91C1C?style=flat-square&amp;logo=adobeacrobatreader&amp;logoColor=white" alt="Technical report (PDF)" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square" alt="Apache License 2.0" /></a>
 </p>
 
@@ -284,7 +283,7 @@ LIVoice-Simul was built by:
 
 Hao Guo, Wenqiang Liu, Zeyang Song, Haoming Li, Yangjing Zhou, Zihan Li, Zezhong Jin, Zaitian Wang, Jin Li, Aokai Hao, Junyao Yang, Zhaoyu Wang, Boyu Di, Zegao Yu, Xinyu Yang, Songqing Yang, Xiaoping Lei, Yuchen Song, Yucheng Huang, Junxuan Huang, Haiman Situ, Hao Fu, Liang Wang, Ruidong Wang, Zeng Zhao
 
-## Citing LIVoice-Simul-4B
+## Citing LIVoice-Simul
 
 If you find LIVoice-Simul-4B useful, please cite:
 
