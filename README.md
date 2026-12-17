@@ -12,7 +12,7 @@
 <p>
   <a href="https://huggingface.co/tencent/LIVoice-Simul-4B"><img src="https://img.shields.io/badge/Hugging%20Face-LIVoice--Simul--4B-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face: LIVoice-Simul-4B" /></a>
   <a href="https://github.com/Tencent/LIVoice-Simul"><img src="https://img.shields.io/badge/GitHub-LIVoice--Simul-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub: LIVoice-Simul" /></a>
-  <a href="docs/LIVoice-Simul_Technical_Report.pdf"><img src="https://img.shields.io/badge/Technical_Report-PDF-B91C1C?style=flat-square&amp;logo=adobeacrobatreader&amp;logoColor=white" alt="Technical report (PDF)" /></a>
+  <a href="https://arxiv.org/pdf/2612.26159"><img src="https://img.shields.io/badge/Technical_Report-PDF-B91C1C?style=flat-square&amp;logo=adobeacrobatreader&amp;logoColor=white" alt="Technical report (PDF)" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square" alt="Apache License 2.0" /></a>
 </p>
 
@@ -287,7 +287,7 @@ Hao Guo, Wenqiang Liu, Zeyang Song, Haoming Li, Yangjing Zhou, Zihan Li, Zezhong
 
 If you find LIVoice-Simul-4B useful, please cite:
 
-Technical report: [LIVoice-Simul Technical Report](docs/LIVoice-Simul_Technical_Report.pdf) (PDF).
+Technical report: [LIVoice-Simul Technical Report](https://arxiv.org/pdf/2612.26159) (PDF).
 
 ```bibtex
 @misc{LIVoice-Simul,
@@ -295,7 +295,7 @@ Technical report: [LIVoice-Simul Technical Report](docs/LIVoice-Simul_Technical_
   author = {Hao Guo and Wenqiang Liu and Zeyang Song and Haoming Li and Yangjing Zhou and Zihan Li and Zezhong Jin and Zaitian Wang and Jin Li and Aokai Hao and Junyao Yang and Zhaoyu Wang and Boyu Di and Zegao Yu and Xinyu Yang and Songqing Yang and Xiaoping Lei and Yuchen Song and Yucheng Huang and Junxuan Huang and Haiman Situ and Hao Fu and Liang Wang and Ruidong Wang and Zeng Zhao},
   year   = {2026},
   month  = {dec},
-  url    = {https://github.com/Tencent/LIVoice-Simul/blob/main/docs/LIVoice-Simul_Technical_Report.pdf}
+  url    = {https://arxiv.org/pdf/2612.26159}
 }
 ```
 
